@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manipulação de Strings em JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+        h1 {
+            color: #333;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        input[type="text"] {
+            padding: 8px;
+            margin-right: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 80%;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-left: 5px solid #007bff;
+            white-space: pre-wrap; /* Para garantir que o resultado seja formatado corretamente */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Exercícios de Manipulação de Strings e Números</h1>
+
+    <div class="container">
+        <h2>1. Análise do Nome Completo</h2>
+        <input type="text" id="nomeCompleto" placeholder="Digite seu nome completo" />
+        <button onclick="analisarNome()">Analisar Nome</button>
+        <div id="resultado1" class="result"></div>
+    </div>
+
+    <div class="container">
+        <h2>2. Manipulação de Frase</h2>
+        <input type="text" id="fraseSimples" placeholder="Digite uma frase" />
+        <button onclick="manipularFrase()">Manipular Frase</button>
+        <div id="resultado2" class="result"></div>
+    </div>
+
+    <div class="container">
+        <h2>3. Separar Palavras por Vírgula</h2>
+        <input type="text" id="fraseComVirgulas" placeholder="Digite palavras separadas por vírgula (ex: maçã,banana,uva)" />
+        <button onclick="separarPalavras()">Separar Palavras</button>
+        <div id="resultado3" class="result"></div>
+    </div>
+
+    <div class="container">
+        <h2>4. Verificar Palavra na Frase (includes)</h2>
+        <input type="text" id="fraseIncludes" placeholder="Digite a frase" />
+        <input type="text" id="palavraIncludes" placeholder="Digite a palavra a buscar" />
+        <button onclick="verificarInclusao()">Verificar</button>
+        <div id="resultado4" class="result"></div>
+    </div>
+
+    <div class="container">
+        <h2>5. Verificar Fim de Frase (endsWith)</h2>
+        <input type="text" id="fraseEndsWith" placeholder="Digite uma frase que termine com ponto final" />
+        <button onclick="verificarFim()">Verificar Fim</button>
+        <div id="resultado5" class="result"></div>
+    </div>
+
+    <div class="container">
+        <h2>6. Converter Número Decimal</h2>
+        <input type="text" id="numeroVirgula" placeholder="Digite um número com vírgula (ex: 10,50)" />
+        <button onclick="converterNumero()">Converter</button>
+        <div id="resultado6" class="result"></div>
+    </div>
+
+    <div class="container">
+        <h2>7. Desafio: Trocar 'a' por '@'</h2>
+        <input type="text" id="fraseDesafio" placeholder="Digite uma frase com a letra 'a'" />
+        <button onclick="desafio()">Executar Desafio</button>
+        <div id="resultado7" class="result"></div>
+    </div>
+
+    <script>
+        // 1. Análise do Nome Completo
+        function analisarNome() {
+            const nomeCompleto = document.getElementById('nomeCompleto').value.trim();
+            const resultadoDiv = document.getElementById('resultado1');
+
+            if (!nomeCompleto) {
+                resultadoDiv.innerHTML = "Por favor, digite seu nome completo.";
+                return;
+            }
+
+            // a) Primeira letra do nome
+            const primeiraLetra = nomeCompleto[0]; 
+
+            // b) Última letra do nome
+            const ultimaLetra = nomeCompleto[nomeCompleto.length - 1];
+
+            // c) Quantidade de letras (sem contar espaços)
+            const nomeSemEspacos = nomeCompleto.replace(/\s/g, '');
+            const totalLetras = nomeSemEspacos.length;
+
+            resultadoDiv.innerHTML = `
+                **Nome Digitado:** ${nomeCompleto}
+                
+                a) Primeira letra do nome: **${primeiraLetra}**
+                b) Última letra do nome: **${ultimaLetra}**
+                c) Total de letras (sem espaços): **${totalLetras}**
+            `;
+        }
+
+        // 2. Manipulação de Frase
+        function manipularFrase() {
+            const frase = document.getElementById('fraseSimples').value.trim();
+            const resultadoDiv = document.getElementById('resultado2');
+
+            if (!frase) {
+                resultadoDiv.innerHTML = "Por favor, digite uma frase.";
+                return;
+            }
+
+            // a) A frase em maiúsculas
+            const maiusculas = frase.toUpperCase();
+
+            // b) A frase em minúsculas
+            const minusculas = frase.toLowerCase();
+
+            // c) Os primeiros 10 caracteres da frase
+            const primeirosDez = frase.substring(0, 10);
+
+            resultadoDiv.innerHTML = `
+                **Frase Digitada:** ${frase}
+
+                a) Frase em Maiúsculas: **${maiusculas}**
+                b) Frase em Minúsculas: **${minusculas}**
+                c) Primeiros 10 caracteres: **${primeirosDez}**
+            `;
+        }
+
+        // 3. Separar Palavras por Vírgula
+        function separarPalavras() {
+            const frase = document.getElementById('fraseComVirgulas').value.trim();
+            const resultadoDiv = document.getElementById('resultado3');
+
+            if (!frase) {
+                resultadoDiv.innerHTML = "Por favor, digite palavras separadas por vírgula.";
+                return;
+            }
+
+            // a) Separe essas palavras em um array
+            const palavrasArray = frase.split(',').map(s => s.trim()).filter(s => s.length > 0); 
+            
+            // b) Mostre quantas palavras foram digitadas
+            const totalPalavras = palavrasArray.length;
+
+            resultadoDiv.innerHTML = `
+                **Entrada:** ${frase}
+
+                a) Palavras separadas (Array): **[${palavrasArray.join(', ')}]**
+                b) Total de palavras digitadas: **${totalPalavras}**
+            `;
+        }
+
+        // 4. Verificar se a Palavra Está na Frase (includes)
+        function verificarInclusao() {
+            const frase = document.getElementById('fraseIncludes').value;
+            const palavra = document.getElementById('palavraIncludes').value;
+            const resultadoDiv = document.getElementById('resultado4');
+
+            if (!frase || !palavra) {
+                resultadoDiv.innerHTML = "Por favor, preencha a frase e a palavra.";
+                return;
+            }
+
+
+            const estaPresente = frase.includes(palavra);
+            const mensagem = estaPresente ? 
+                `A palavra **"${palavra}"** **ESTÁ** presente na frase.` : 
+                `A palavra **"${palavra}"** **NÃO ESTÁ** presente na frase.`;
+
+            resultadoDiv.innerHTML = `
+                **Frase:** "${frase}"
+                **Palavra a buscar:** "${palavra}"
+                **Resultado (includes):** ${mensagem}
+            `;
+        }
+
+        // 5. Verificar Fim da Frase (endsWith)
+        function verificarFim() {
+            const frase = document.getElementById('fraseEndsWith').value;
+            const resultadoDiv = document.getElementById('resultado5');
+
+            if (!frase) {
+                resultadoDiv.innerHTML = "Por favor, digite uma frase.";
+                return;
+            }
+
+
+            const terminaComPonto = frase.trim().endsWith('.');
+            const mensagem = terminaComPonto ? 
+                `A frase **TERMINA** com ponto final (.).` : 
+                `A frase **NÃO TERMINA** com ponto final (.).`;
+
+            resultadoDiv.innerHTML = `
+                **Frase:** "${frase}"
+                **Verificação (endsWith):** ${mensagem}
+            `;
+        }
+
+        // 6. Substituir Vírgula por Ponto
+        function converterNumero() {
+            const numeroComVirgula = document.getElementById('numeroVirgula').value.trim();
+            const resultadoDiv = document.getElementById('resultado6');
+
+            if (!numeroComVirgula) {
+                resultadoDiv.innerHTML = "Por favor, digite um número com vírgula.";
+                return;
+            }
+
+
+            const numeroComPonto = numeroComVirgula.replace(',', '.');
+
+
+            const numeroFloat = parseFloat(numeroComPonto);
+
+            let mensagem;
+            if (isNaN(numeroFloat)) {
+                mensagem = `Não foi possível converter para um número válido após a substituição.`;
+            } else {
+                 mensagem = `
+                    Valor com vírgula (String): **"${numeroComVirgula}"**
+                    Valor com ponto (String): **"${numeroComPonto}"**
+                    Valor convertido (Number/Float): **${numeroFloat}**
+                `;
+            }
+           
+            resultadoDiv.innerHTML = `
+                **Entrada:** ${numeroComVirgula}
+                **Resultado da Conversão:** ${mensagem}
+            `;
+        }
+
+        // 7. Desafio: Trocar "a" por "@"
+        function desafio() {
+            const frase = document.getElementById('fraseDesafio').value;
+            const resultadoDiv = document.getElementById('resultado7');
+
+            if (!frase) {
+                resultadoDiv.innerHTML = "Por favor, digite uma frase para o desafio.";
+                return;
+            }
+
+
+            const novaFrase = frase.replace(/a/gi, '@');
+
+            resultadoDiv.innerHTML = `
+                **Frase Original:** "${frase}"
+                **Frase com '@':** **"${novaFrase}"**
+            `;
+        }
+
+    </script>
+
+</body>
+</html>
